@@ -1,0 +1,15 @@
+# PostgreSQL для локального запуска (используется start.bat). Данные хранятся в томе kd_pgdata и переживают перезапуск.
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: app_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - kd_pgdata:/var/lib/postgresql/data
+volumes:
+  kd_pgdata:
